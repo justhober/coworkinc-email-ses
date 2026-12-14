@@ -81,7 +81,7 @@ async function changeDomain(host: MailHost, { request, domain, userEmail }: Conn
 	const body = (await request!.json().catch(() => ({}))) as { action?: string };
 	try {
 		if (body.action === "test") {
-			const sent = await host.sendSystemEmail({ to: userEmail!, subject: "Mailflare test email", text: `This message confirms ${domain!.hostname} can send mail through Amazon SES.`, hostname: domain!.hostname });
+			const sent = await host.sendSystemEmail({ to: userEmail!, subject: "Hober Box test email", text: `This message confirms ${domain!.hostname} can send mail through Amazon SES.`, hostname: domain!.hostname });
 			if (!sent) return Response.json({ error: `Create a mailbox on ${domain!.hostname} to send the test from.` }, { status: 400 });
 			return Response.json({ ok: true, to: userEmail });
 		}
